@@ -1164,7 +1164,7 @@ const sb=supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY,{
 // ⚠️ Una sola versión por cadena y CORTA: el detalle va al CHANGELOG.md, no acá. Nacho ve este texto
 // completo en el encabezado (el resto ve solo el "bNN") y si es largo se desborda; además `APP_VERSION_CORTA`
 // saca el número con un match, así que dos "bNN" en la misma cadena confunden cuál es la versión.
-const APP_VERSION='Fase 2 · 2026-12-27 (b146 · control de documentos: pestaña «Documentos» con los vendidos sin documento, la edad al viajar y el vencimiento a 6 meses del regreso · botón «Subir documentos» en cada cupo.)';
+const APP_VERSION='Fase 2 · 2026-12-27 (b146 · control de documentos: pestaña «Documentos» con los vendidos sin documento, la edad al viajar y el vencimiento a 6 meses del regreso · botón «Subir» en cada ficha, que abre Documentos con el cupo y la ficha puestos.)';
 // Columnas de 'vuelos' legibles por cualquier usuario. EXCLUYE precio_neto: se lee por RPC (admin_get_precio_neto de a un cupo, netos_temporada para el listado), gateadas por es_usuario_habilitado (b141: admin, Operaciones y vendedores; no el Travel Partner). No usar select('*') sobre vuelos: la columna precio_neto quedó revocada a authenticated.
 // ⚠️ Toda columna que se agregue acá necesita `grant select (col) to authenticated` en la base, si no
 // PostgREST tira 400 y se cae la pantalla entera (gotcha #6). `emitido` viene de la migración 2026-08-06.
